@@ -1,0 +1,152 @@
+t=20000  reset: state=ALL_RED_B
+
+--- Test 1: normal cycle ---
+t=30000  ALL_RED_B -> NS_GREEN   NS r0 y0 g1   EW r1 y0 g0
+t=130000  NS_GREEN  -> NS_YELLOW  NS r0 y1 g0   EW r1 y0 g0
+t=150000  NS_YELLOW -> ALL_RED_A  NS r1 y0 g0   EW r1 y0 g0
+t=170000  ALL_RED_A -> EW_GREEN   NS r1 y0 g0   EW r0 y0 g1
+t=270000  EW_GREEN  -> EW_YELLOW  NS r1 y0 g0   EW r0 y1 g0
+t=290000  EW_YELLOW -> ALL_RED_B  NS r1 y0 g0   EW r1 y0 g0
+t=310000  ALL_RED_B -> NS_GREEN   NS r0 y0 g1   EW r1 y0 g0
+t=410000  NS_GREEN  -> NS_YELLOW  NS r0 y1 g0   EW r1 y0 g0
+
+--- Test 2: EW emergency during NS green ---
+t=430000  NS_YELLOW -> ALL_RED_A  NS r1 y0 g0   EW r1 y0 g0
+t=450000  ALL_RED_A -> EW_GREEN   NS r1 y0 g0   EW r0 y0 g1
+t=550000  EW_GREEN  -> EW_YELLOW  NS r1 y0 g0   EW r0 y1 g0
+t=570000  EW_YELLOW -> ALL_RED_B  NS r1 y0 g0   EW r1 y0 g0
+t=590000  ALL_RED_B -> NS_GREEN   NS r0 y0 g1   EW r1 y0 g0
+t=660000  NS_GREEN  -> NS_YELLOW  NS r0 y1 g0   EW r1 y0 g0
+t=680000  NS_YELLOW -> ALL_RED_A  NS r1 y0 g0   EW r1 y0 g0
+t=700000  [T2] EMERG_EW reached after 10 cycles
+t=700000  ALL_RED_A -> EMERG_EW   NS r1 y0 g0   EW r0 y0 g1
+t=830000  EMERG_EW  -> EW_YELLOW  NS r1 y0 g0   EW r0 y1 g0
+t=850000  EW_YELLOW -> ALL_RED_B  NS r1 y0 g0   EW r1 y0 g0
+
+--- Test 3: NS emergency during NS green ---
+t=870000  ALL_RED_B -> NS_GREEN   NS r0 y0 g1   EW r1 y0 g0
+t=970000  NS_GREEN  -> NS_YELLOW  NS r0 y1 g0   EW r1 y0 g0
+t=990000  NS_YELLOW -> ALL_RED_A  NS r1 y0 g0   EW r1 y0 g0
+t=1010000  ALL_RED_A -> EW_GREEN   NS r1 y0 g0   EW r0 y0 g1
+t=1110000  EW_GREEN  -> EW_YELLOW  NS r1 y0 g0   EW r0 y1 g0
+t=1130000  EW_YELLOW -> ALL_RED_B  NS r1 y0 g0   EW r1 y0 g0
+t=1150000  ALL_RED_B -> NS_GREEN   NS r0 y0 g1   EW r1 y0 g0
+t=1220000  [T3] EMERG_NS reached after 6 cycles
+t=1220000  NS_GREEN  -> EMERG_NS   NS r0 y0 g1   EW r1 y0 g0
+t=1350000  EMERG_NS  -> NS_YELLOW  NS r0 y1 g0   EW r1 y0 g0
+t=1370000  NS_YELLOW -> ALL_RED_A  NS r1 y0 g0   EW r1 y0 g0
+
+--- Test 4: NS emergency during EW green ---
+t=1390000  ALL_RED_A -> EW_GREEN   NS r1 y0 g0   EW r0 y0 g1
+t=1490000  EW_GREEN  -> EW_YELLOW  NS r1 y0 g0   EW r0 y1 g0
+t=1510000  EW_YELLOW -> ALL_RED_B  NS r1 y0 g0   EW r1 y0 g0
+t=1530000  ALL_RED_B -> NS_GREEN   NS r0 y0 g1   EW r1 y0 g0
+t=1630000  NS_GREEN  -> NS_YELLOW  NS r0 y1 g0   EW r1 y0 g0
+t=1650000  NS_YELLOW -> ALL_RED_A  NS r1 y0 g0   EW r1 y0 g0
+t=1670000  ALL_RED_A -> EW_GREEN   NS r1 y0 g0   EW r0 y0 g1
+t=1740000  EW_GREEN  -> EW_YELLOW  NS r1 y0 g0   EW r0 y1 g0
+t=1760000  EW_YELLOW -> ALL_RED_B  NS r1 y0 g0   EW r1 y0 g0
+t=1780000  [T4] EMERG_NS reached after 10 cycles
+t=1780000  ALL_RED_B -> EMERG_NS   NS r0 y0 g1   EW r1 y0 g0
+t=1910000  EMERG_NS  -> NS_YELLOW  NS r0 y1 g0   EW r1 y0 g0
+t=1930000  NS_YELLOW -> ALL_RED_A  NS r1 y0 g0   EW r1 y0 g0
+
+--- Test 5: EW emergency during EW green ---
+t=1950000  ALL_RED_A -> EW_GREEN   NS r1 y0 g0   EW r0 y0 g1
+t=2050000  EW_GREEN  -> EW_YELLOW  NS r1 y0 g0   EW r0 y1 g0
+t=2070000  EW_YELLOW -> ALL_RED_B  NS r1 y0 g0   EW r1 y0 g0
+t=2090000  ALL_RED_B -> NS_GREEN   NS r0 y0 g1   EW r1 y0 g0
+t=2190000  NS_GREEN  -> NS_YELLOW  NS r0 y1 g0   EW r1 y0 g0
+t=2210000  NS_YELLOW -> ALL_RED_A  NS r1 y0 g0   EW r1 y0 g0
+t=2230000  ALL_RED_A -> EW_GREEN   NS r1 y0 g0   EW r0 y0 g1
+t=2300000  [T5] EMERG_EW reached after 6 cycles
+t=2300000  EW_GREEN  -> EMERG_EW   NS r1 y0 g0   EW r0 y0 g1
+t=2430000  EMERG_EW  -> EW_YELLOW  NS r1 y0 g0   EW r0 y1 g0
+t=2450000  EW_YELLOW -> ALL_RED_B  NS r1 y0 g0   EW r1 y0 g0
+
+--- Test 6: NS request arriving during NS yellow/all-red ---
+t=2470000  ALL_RED_B -> NS_GREEN   NS r0 y0 g1   EW r1 y0 g0
+t=2570000  NS_GREEN  -> NS_YELLOW  NS r0 y1 g0   EW r1 y0 g0
+t=2590000  NS_YELLOW -> ALL_RED_A  NS r1 y0 g0   EW r1 y0 g0
+t=2610000  ALL_RED_A -> EW_GREEN   NS r1 y0 g0   EW r0 y0 g1
+t=2710000  EW_GREEN  -> EW_YELLOW  NS r1 y0 g0   EW r0 y1 g0
+t=2730000  EW_YELLOW -> ALL_RED_B  NS r1 y0 g0   EW r1 y0 g0
+t=2750000  ALL_RED_B -> NS_GREEN   NS r0 y0 g1   EW r1 y0 g0
+t=2850000  NS_GREEN  -> NS_YELLOW  NS r0 y1 g0   EW r1 y0 g0
+t=2870000  NS_YELLOW -> ALL_RED_A  NS r1 y0 g0   EW r1 y0 g0
+t=2890000  [T6] EMERG_NS reached after 7 cycles
+t=2890000  ALL_RED_A -> EMERG_NS   NS r0 y0 g1   EW r1 y0 g0
+t=3000000  EMERG_NS  -> NS_YELLOW  NS r0 y1 g0   EW r1 y0 g0
+t=3020000  NS_YELLOW -> ALL_RED_A  NS r1 y0 g0   EW r1 y0 g0
+
+--- Test 7: EW request arriving during EW yellow/all-red ---
+t=3040000  ALL_RED_A -> EW_GREEN   NS r1 y0 g0   EW r0 y0 g1
+t=3140000  EW_GREEN  -> EW_YELLOW  NS r1 y0 g0   EW r0 y1 g0
+t=3160000  EW_YELLOW -> ALL_RED_B  NS r1 y0 g0   EW r1 y0 g0
+t=3180000  ALL_RED_B -> NS_GREEN   NS r0 y0 g1   EW r1 y0 g0
+t=3280000  NS_GREEN  -> NS_YELLOW  NS r0 y1 g0   EW r1 y0 g0
+t=3300000  NS_YELLOW -> ALL_RED_A  NS r1 y0 g0   EW r1 y0 g0
+t=3320000  ALL_RED_A -> EW_GREEN   NS r1 y0 g0   EW r0 y0 g1
+t=3420000  EW_GREEN  -> EW_YELLOW  NS r1 y0 g0   EW r0 y1 g0
+t=3440000  EW_YELLOW -> ALL_RED_B  NS r1 y0 g0   EW r1 y0 g0
+t=3460000  [T7] EMERG_EW reached after 7 cycles
+t=3460000  ALL_RED_B -> EMERG_EW   NS r1 y0 g0   EW r0 y0 g1
+t=3570000  EMERG_EW  -> EW_YELLOW  NS r1 y0 g0   EW r0 y1 g0
+t=3590000  EW_YELLOW -> ALL_RED_B  NS r1 y0 g0   EW r1 y0 g0
+
+--- Test 8: both emergencies at once ---
+t=3610000  ALL_RED_B -> NS_GREEN   NS r0 y0 g1   EW r1 y0 g0
+t=3710000  NS_GREEN  -> NS_YELLOW  NS r0 y1 g0   EW r1 y0 g0
+t=3730000  NS_YELLOW -> ALL_RED_A  NS r1 y0 g0   EW r1 y0 g0
+t=3750000  ALL_RED_A -> EW_GREEN   NS r1 y0 g0   EW r0 y0 g1
+t=3850000  EW_GREEN  -> EW_YELLOW  NS r1 y0 g0   EW r0 y1 g0
+t=3870000  EW_YELLOW -> ALL_RED_B  NS r1 y0 g0   EW r1 y0 g0
+t=3890000  ALL_RED_B -> NS_GREEN   NS r0 y0 g1   EW r1 y0 g0
+t=3960000  [T8 NS first] EMERG_NS reached after 6 cycles
+t=3960000  NS_GREEN  -> EMERG_NS   NS r0 y0 g1   EW r1 y0 g0
+t=4090000  EMERG_NS  -> NS_YELLOW  NS r0 y1 g0   EW r1 y0 g0
+t=4110000  NS_YELLOW -> ALL_RED_A  NS r1 y0 g0   EW r1 y0 g0
+t=4130000  [T8 EW next] EMERG_EW reached after 11 cycles
+t=4130000  ALL_RED_A -> EMERG_EW   NS r1 y0 g0   EW r0 y0 g1
+t=4260000  EMERG_EW  -> EW_YELLOW  NS r1 y0 g0   EW r0 y1 g0
+t=4280000  EW_YELLOW -> ALL_RED_B  NS r1 y0 g0   EW r1 y0 g0
+
+--- Test 9: short glitch on EW input ---
+t=4300000  ALL_RED_B -> NS_GREEN   NS r0 y0 g1   EW r1 y0 g0
+t=4400000  NS_GREEN  -> NS_YELLOW  NS r0 y1 g0   EW r1 y0 g0
+t=4420000  NS_YELLOW -> ALL_RED_A  NS r1 y0 g0   EW r1 y0 g0
+t=4440000  ALL_RED_A -> EW_GREEN   NS r1 y0 g0   EW r0 y0 g1
+t=4540000  EW_GREEN  -> EW_YELLOW  NS r1 y0 g0   EW r0 y1 g0
+t=4560000  EW_YELLOW -> ALL_RED_B  NS r1 y0 g0   EW r1 y0 g0
+t=4580000  ALL_RED_B -> NS_GREEN   NS r0 y0 g1   EW r1 y0 g0
+t=4680000  NS_GREEN  -> NS_YELLOW  NS r0 y1 g0   EW r1 y0 g0
+t=4700000  NS_YELLOW -> ALL_RED_A  NS r1 y0 g0   EW r1 y0 g0
+t=4720000  ALL_RED_A -> EW_GREEN   NS r1 y0 g0   EW r0 y0 g1
+
+--- Test 10: normal cycle after emergencies ---
+t=4820000  EW_GREEN  -> EW_YELLOW  NS r1 y0 g0   EW r0 y1 g0
+t=4840000  EW_YELLOW -> ALL_RED_B  NS r1 y0 g0   EW r1 y0 g0
+t=4860000  ALL_RED_B -> NS_GREEN   NS r0 y0 g1   EW r1 y0 g0
+t=4960000  NS_GREEN  -> NS_YELLOW  NS r0 y1 g0   EW r1 y0 g0
+t=4980000  NS_YELLOW -> ALL_RED_A  NS r1 y0 g0   EW r1 y0 g0
+t=5000000  ALL_RED_A -> EW_GREEN   NS r1 y0 g0   EW r0 y0 g1
+
+--- Transition coverage ---
+  hit   NS_GREEN->NS_YELLOW    x13
+  hit   NS_GREEN->EMERG_NS     x2
+  hit   NS_YELLOW->ALL_RED_A   x17
+  hit   ALL_RED_A->EW_GREEN    x14
+  hit   ALL_RED_A->EMERG_EW    x2
+  hit   ALL_RED_A->EMERG_NS    x1
+  hit   EW_GREEN->EW_YELLOW    x12
+  hit   EW_GREEN->EMERG_EW     x1
+  hit   EW_YELLOW->ALL_RED_B   x16
+  hit   ALL_RED_B->NS_GREEN    x15
+  hit   ALL_RED_B->EMERG_NS    x1
+  hit   ALL_RED_B->EMERG_EW    x1
+  hit   EMERG_NS->NS_YELLOW    x4
+  hit   EMERG_EW->EW_YELLOW    x4
+Coverage: 14 / 14 legal transitions
+
+PASS: 0 errors (103 state changes checked)
+- tb/traffic_top_tb.sv:404: Verilog $finish

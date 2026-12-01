@@ -1,0 +1,28 @@
+digraph arch {
+  rankdir=LR; nodesep=0.7; ranksep=1.1; newrank=true;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=12, penwidth=0.8, margin="0.2,0.1"];
+  edge [fontname="Helvetica", fontsize=10, color="#5F5E5A", fontcolor="#444441"];
+
+  ns_raw [label="emerg_ns_raw\n(async button)", shape=plaintext, style=""];
+  ew_raw [label="emerg_ew_raw\n(async button)", shape=plaintext, style=""];
+
+  subgraph cluster_top {
+    label="traffic_top   (clk, rst_n go to every block)"; labeljust=l;
+    fontname="Helvetica-Bold"; fontsize=13; style="rounded,dashed"; color="#888780"; margin=18;
+    sns [label="sync_debounce  (u_sync_ns)\n2-FF synchronizer + debounce", fillcolor="#E1F5EE", color="#0F6E56"];
+    sew [label="sync_debounce  (u_sync_ew)\n2-FF synchronizer + debounce", fillcolor="#E1F5EE", color="#0F6E56"];
+    fsm [label="traffic_fsm  (u_fsm)\n8-state Moore FSM\nstate register + next-state logic", fillcolor="#EEEDFE", color="#534AB7", height=1.3];
+    tmr [label="timer  (u_timer)\nload, count down,\n1-cycle done pulse", fillcolor="#FAEEDA", color="#854F0B"];
+  }
+
+  lights [label="ns_r  ns_y  ns_g\new_r  ew_y  ew_g\n(to lights)", shape=plaintext, style=""];
+
+  ns_raw -> sns;
+  ew_raw -> sew;
+  sns -> fsm [label="emerg_ns"];
+  sew -> fsm [label="emerg_ew"];
+  fsm -> tmr [label="load\nload_val"];
+  tmr -> fsm [label="done"];
+  fsm -> lights;
+  {rank=same; sns; sew;}
+}

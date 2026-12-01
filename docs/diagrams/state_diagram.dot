@@ -1,0 +1,40 @@
+digraph fsm {
+  rankdir=TB; nodesep=0.6; ranksep=0.55;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=12, width=1.6, penwidth=0.8];
+  edge [fontname="Helvetica", fontsize=9, color="#5F5E5A"];
+
+  reset [shape=point, width=0.12, fillcolor="#2C2C2A"];
+  NS_GREEN  [fillcolor="#C0DD97", color="#3B6D11"];
+  NS_YELLOW [fillcolor="#FAC775", color="#854F0B"];
+  ALL_RED_A [fillcolor="#F7C1C1", color="#A32D2D"];
+  EW_GREEN  [fillcolor="#C0DD97", color="#3B6D11"];
+  EW_YELLOW [fillcolor="#FAC775", color="#854F0B"];
+  ALL_RED_B [fillcolor="#F7C1C1", color="#A32D2D"];
+  EMERG_NS  [fillcolor="#F5C4B3", color="#993C1D", label="EMERG_NS\n(NS green held)"];
+  EMERG_EW  [fillcolor="#F5C4B3", color="#993C1D", label="EMERG_EW\n(EW green held)"];
+
+  {rank=same; NS_GREEN; EMERG_NS;}
+  {rank=same; EW_GREEN; EMERG_EW;}
+
+  reset -> ALL_RED_B [label=" rst_n=0"];
+
+  // normal cycle (bold)
+  ALL_RED_B -> NS_GREEN  [label=" done", penwidth=1.8];
+  NS_GREEN  -> NS_YELLOW [label=" done", penwidth=1.8];
+  NS_YELLOW -> ALL_RED_A [label=" done", penwidth=1.8];
+  ALL_RED_A -> EW_GREEN  [label=" done", penwidth=1.8];
+  EW_GREEN  -> EW_YELLOW [label=" done", penwidth=1.8];
+  EW_YELLOW -> ALL_RED_B [label=" done", penwidth=1.8];
+
+  // emergency paths (orange)
+  NS_GREEN  -> EMERG_NS  [label=" emerg_ns", color="#D85A30", fontcolor="#993C1D"];
+  NS_GREEN  -> NS_YELLOW [label=" emerg_ew\n (cut short)", color="#D85A30", fontcolor="#993C1D", style=dashed];
+  EW_GREEN  -> EMERG_EW  [label=" emerg_ew", color="#D85A30", fontcolor="#993C1D"];
+  EW_GREEN  -> EW_YELLOW [label=" emerg_ns\n (cut short)", color="#D85A30", fontcolor="#993C1D", style=dashed];
+  ALL_RED_A -> EMERG_EW  [label=" done & emerg_ew", color="#D85A30", fontcolor="#993C1D"];
+  ALL_RED_A -> EMERG_NS  [label=" done & emerg_ns", color="#D85A30", fontcolor="#993C1D"];
+  ALL_RED_B -> EMERG_NS  [label=" done & emerg_ns", color="#D85A30", fontcolor="#993C1D"];
+  ALL_RED_B -> EMERG_EW  [label=" done & emerg_ew", color="#D85A30", fontcolor="#993C1D"];
+  EMERG_NS  -> NS_YELLOW [label=" !emerg_ns", color="#D85A30", fontcolor="#993C1D"];
+  EMERG_EW  -> EW_YELLOW [label=" !emerg_ew", color="#D85A30", fontcolor="#993C1D"];
+}
